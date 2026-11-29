@@ -48,7 +48,7 @@ body {
 </head>
 <body>
 <img src='https://file.garden/auoQ7S0R41ISH5n-/lesson/img/short.png' width='60px' style='margin-top:60px;'>
-<p>Enter Link to initiate shorts</p>
+<p>Enter the link to initiate shorts</p>
 </body>
 "></iframe>
 
@@ -60,7 +60,7 @@ body {
         let start = link.indexOf("/shorts/") + 8
         let id = link.slice(start)
         document.getElementById("frame").removeAttribute("srcdoc")
-        frame.src = "https://www.youtube.com/watch/" + id
+        frame.src = "https://www.youtube.com/embed/" + id
     }
     
 </script>
