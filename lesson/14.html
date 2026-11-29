@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Redaction+50:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<title>Novice Calculus Lessons</title>
+
+<style>
+body {
+    font-family:"Redaction 50";
+    text-align:center;
+}
+
+button {
+    font-family:"Redaction 50";
+}
+
+iframe {
+    width:100%;
+    height:600px;
+    border:solid 1px;
+    border-radius:10px;
+}
+
+input {
+    width:80%;
+}
+</style>
+</head>
+
+<body>
+
+<h1>NOVICE CALCULUS LESSONS</h1>
+<p>Lesson 14</p>
+<input placeholder="example: https://www.youtube.com/shorts/_6HzLIJPH2A" id="daInput"><button onclick="shortify()">initiate</button>
+<iframe
+
+title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
+
+id="frame" srcdoc="
+<head>
+<style>
+body {
+    text-align:center;
+}
+</style>
+</head>
+<body>
+<img src='https://file.garden/auoQ7S0R41ISH5n-/lesson/img/short.png' width='60px' style='margin-top:60px;'>
+<p>Enter Link to initiate shorts</p>
+</body>
+"></iframe>
+
+<script>
+    
+    function shortify() {
+        let frame = document.getElementById("frame")
+        let link = document.getElementById("daInput").value
+        let start = link.indexOf("/shorts/") + 8
+        let id = link.slice(start)
+        document.getElementById("frame").removeAttribute("srcdoc")
+        frame.src = "https://www.youtube.com/watch/" + id
+    }
+    
+</script>
+
+</body>
+</html>
