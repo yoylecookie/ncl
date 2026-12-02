@@ -1,30 +1,192 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Redaction+50:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<title>Novice Calculus Lessons</title>
+
+<title>Huss Huss Huss Simulator</title>
 
 <style>
-body {
-    font-family:"Redaction 50";
-    text-align:center;
+* {
+    box-sizing: border-box;
 }
 
-iframe {
-    width:100%;
-    height:600px;
-    border:solid 1px;
-    border-radius:10px;
+body {
+    font-family: "Redaction 50";
+    text-align: center;
+    background-image: url(https://file.garden/auoQ7S0R41ISH5n-/lesson/img/computerbg.gif);
+    color: white;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    margin-top: 0;
+}
+
+.container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 25px;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.controls {
+    width: 250px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button {
+    border-radius: 10px;
+    padding: 14px;
+    width: 100%;
+    border: none;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    color: white;
+    background-color: black;
+    transform: scale(1.03);
+}
+
+button.active {
+    background: black;
+    color: white;
+}
+
+.player {
+    flex: 1;
+    min-width: 0;
+    background: rgba(0, 0, 0, 0.65);
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+video {
+    display: block;
+    width: 100%;
+    max-height: 500px;
+    border-radius: 10px;
+    background: black;
+}
+
+#videoTitle {
+    margin: 10px 0 0;
+}
+
+@media (max-width: 650px) {
+    .container {
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+
+    .controls, .player {
+        width: 100%;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<h1>NOVICE CALCULUS LESSONS</h1>
-<p>Lesson 13</p>
-<iframe src="https://tannerv.com/ipod"></iframe>
+<h1>HUSS HUSS HUSS 💨</h1>
+<p class="subtitle">simulator</p>
+
+<div class="container">
+
+    <div class="controls" id="buttons">
+    </div>
+
+    <div class="player">
+        <video id="video" controls playsinline>
+        </video>
+
+        <h3 id="videoTitle">Select a video</h3>
+    </div>
+
+</div>
+
+<script>
+
+// ADD YOUR VIDEOS HERE
+
+const videos = [
+    {
+        name: "HUSS HUSS HUSS 💨",
+        src: "https://file.garden/auoQ7S0R41ISH5n-/lesson/img/Infinite%20Huss!%E2%99%BE%EF%B8%8F%F0%9F%92%A8.mp4"
+    },
+
+    {
+        name: "Chi Chi Bau",
+        src: "https://file.garden/auoQ7S0R41ISH5n-/lesson/img/_it's%20goes%20like%20chee%20chee%20pow_%20my%20ears%20have%20been%20blessed%20%20%23shorts.mp4"
+    }
+];
+
+
+// VIDEO PLAYER
+
+const video = document.getElementById("video");
+const videoTitle = document.getElementById("videoTitle");
+const buttons = document.getElementById("buttons");
+
+function loadVideo(index) {
+
+    const selected = videos[index];
+
+    video.src = selected.src;
+    videoTitle.textContent = selected.name;
+
+    video.load();
+    video.play().catch(() => {});
+
+    document.querySelectorAll(".controls button").forEach((button, i) => {
+        button.classList.toggle("active", i === index);
+    });
+
+}
+
+
+// GENERATE BUTTONS
+
+videos.forEach((item, index) => {
+
+    const button = document.createElement("button");
+
+    button.textContent = item.name;
+
+    button.addEventListener("click", () => {
+        loadVideo(index);
+    });
+
+    buttons.appendChild(button);
+
+});
+
+</script>
+
 </body>
 </html>
