@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Redaction+50:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<title>Novice Calculus Lessons</title>
+
+<style>
+body {
+    font-family:"Redaction 50";
+    text-align:center;
+}
+
+iframe {
+    width:100%;
+    height:600px;
+    border:solid 1px;
+    border-radius:10px;
+}
+
+button {
+    margin-top:20px;
+    border-radius:10px;
+    padding:10px;
+    width:100%;
+    border:none;
+    transition-duration:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+button:hover {
+    color:white;
+    background-color:black;
+}
+</style>
+</head>
+
+<body>
+
+<h1>NOVICE CALCULUS LESSONS</h1>
+<p>Lesson 16</p>
+<div id="main">
+<img src="/warning.png">
+<br>
+<button onclick="continuethis()">Continue</button>
+</div>
+<script>
+    
+    let part1 = `
+<p class="codepen"
+   data-height="300"
+   data-pen-title="Escape Road (F for Fullscreen)"
+   data-default-tab="html,result"
+   data-slug-hash="qEWWRjb"
+   data-user="official_little-timmy">
+</p>
+
+<script async src="https://public.codepenassets.com/embed/index.js"><\/script>
+`;
+
+let part2 = `
+<iframe src="host/16-2"></iframe>`;
+
+let part3 = `
+<iframe src="host/16-3"></iframe>`;
+
+let selected = part1;
+
+    function continuethis() {
+        document.getElementById("main").innerHTML = `
+        <button onclick="choosethis(part1)">Part 1</button>
+        <button onclick="choosethis(part2)">Part 2</button>
+        <button onclick="choosethis(part3)">Part 3</button>
+        `;
+    }
+    
+    function choosethis(a) {
+        selected = a;
+        load();
+    };
+    
+    function load() {
+    document.getElementById("main").innerHTML = selected;
+
+    if (selected === part1) {
+        let script = document.createElement("script");
+        script.src = "https://public.codepenassets.com/embed/index.js";
+        script.async = true;
+        document.body.appendChild(script);
+    }
+}
+</script>
+</body>
+</html>
