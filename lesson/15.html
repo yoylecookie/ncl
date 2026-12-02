@@ -18,6 +18,22 @@ iframe {
     border:solid 1px;
     border-radius:10px;
 }
+
+button {
+    margin-top:20px;
+    border-radius:10px;
+    padding:10px;
+    width:100%;
+    border:none;
+    transition-duration:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+button:hover {
+    color:white;
+    background-color:black;
+}
 </style>
 </head>
 
@@ -25,6 +41,15 @@ iframe {
 
 <h1>NOVICE CALCULUS LESSONS</h1>
 <p>Lesson 15</p>
-<iframe src="host/15"></iframe>
+<div id="main">
+<img src="/warning.png">
+<br>
+<button onclick="load()">Continue</button>
+</div>
+<script>
+    function load() {
+        document.getElementById("main").innerHTML = '<iframe src="host/15"></iframe>';
+    }
+</script>
 </body>
 </html>
