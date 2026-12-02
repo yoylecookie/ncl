@@ -1,0 +1,65 @@
+.sausage,
+.fork {
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  aspect-ratio: 1;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.sausage:hover,
+.fork:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.sausage:active,
+.fork:active {
+  cursor: grabbing;
+}
+
+.sausage.dragging {
+  opacity: 0.7;
+  transform: scale(0.95) rotate(5deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.sausage-icon,
+.fork-icon {
+  font-size: 40px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.fork {
+  border: 3px dashed rgba(255, 255, 255, 0.4);
+  background: var(--color-light);
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.fork::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), transparent);
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .sausage-icon,
+  .fork-icon {
+    font-size: 32px;
+  }
+}
