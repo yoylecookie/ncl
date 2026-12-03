@@ -43,6 +43,10 @@ body {
 .launch:active {
     transform: scale(0.97);
 }
+
+.launch a {
+    font-size: 18px;
+}
 </style>
 </head>
 
@@ -50,10 +54,12 @@ body {
 
 <button class="launch" onclick="launchPortal()">
     LAUNCH
+    <br>
+    <a>v1.0.0</a>
 </button>
 
 <script>
-function launchPortal() {
+async function launchPortal() {
     const win = window.open("about:blank", "_blank");
 
     if (!win) {
@@ -61,7 +67,23 @@ function launchPortal() {
         return;
     }
 
-    win.location.href = "/portal.html";
+    try {
+        const response = await fetch("/portal.html");
+
+        if (!response.ok) {
+            throw new Error("Could not load portal.html");
+        }
+
+        const html = await response.text();
+
+        win.document.open();
+        win.document.write(html);
+        win.document.close();
+
+    } catch (error) {
+        win.document.body.innerHTML = "Failed to load portal.";
+        console.error(error);
+    }
 }
 </script>
 
