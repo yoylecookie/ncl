@@ -55,7 +55,7 @@ body {
 <button class="launch" onclick="launchPortal()">
     LAUNCH
     <br>
-    <a>v1.0.0</a>
+    <a>v2</a>
 </button>
 
 <script>
@@ -68,10 +68,10 @@ async function launchPortal() {
     }
 
     try {
-        const response = await fetch("/portal.html");
+        const response = await fetch("/portal2.html");
 
         if (!response.ok) {
-            throw new Error("Could not load portal.html");
+            throw new Error("Could not load portal2.html");
         }
 
         const html = await response.text();
