@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculus search</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Redaction+50:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        color: white;
+        background-color: #3a383d;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 38px;
+        font-weight: 400;
+        margin-top: 35px;
+        font-family: "Redaction 50", serif;
+    }
+
+    .search-container {
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(584px, 90%);
+        font-family: Arial, sans-serif;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        height: 48px;
+        padding: 0 16px;
+        border: 1px solid #777b7e;
+        border-radius: 30px;
+        background: #3a383d;
+        transition: box-shadow 0.2s, background 0.2s;
+    }
+
+    .search-box:hover,
+    .search-box:focus-within {
+        background: #4f4c54;
+        box-shadow: 0 1px 6px rgba(0,0,0,0.4);
+        border-color: transparent;
+    }
+
+    .search-icon {
+        width: 20px;
+        height: 20px;
+        margin-right: 13px;
+        color: #bdc1c6;
+        flex-shrink: 0;
+    }
+
+    input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: white;
+        font-size: 16px;
+        font-family: Arial, sans-serif;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    button {
+        padding: 10px 17px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        background: #45494c;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        font-family: Arial, sans-serif;
+    }
+
+    button:hover {
+        border-color: #777b7e;
+    }
+
+    @media (max-width: 500px) {
+        h1 {
+            font-size: 30px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<main class="search-container">
+    <h1>Novice Calculus Lessons</h1>
+
+    <form id="searchForm">
+        <div class="search-box">
+
+            <svg class="search-icon" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m16 16 4 4"></path>
+            </svg>
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Search..."
+                autocomplete="off"
+                autofocus
+            >
+    </form>
+
+</main>
+
+<script>
+    const form = document.getElementById("searchForm");
+    const input = document.getElementById("searchInput");
+
+    function search() {
+        const query = input.value.trim();
+
+        if (!query) return;
+
+        window.location.href =
+            "https://google.com/search?igu=1&q=" +
+            encodeURIComponent(query);
+    }
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+        search();
+    });
+
+    document.getElementById("lucky").addEventListener("click", search);
+</script>
+
+</body>
+</html>
