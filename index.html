@@ -70,10 +70,10 @@ async function launchPortal() {
     }
 
     try {
-        const response = await fetch("/portal5.html");
+        const response = await fetch("/portal5-1.html");
 
         if (!response.ok) {
-            throw new Error("Could not load portal5.html");
+            throw new Error("Could not load portal5-1.html");
         }
 
         const html = await response.text();
