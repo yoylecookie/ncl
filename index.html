@@ -55,7 +55,7 @@ body {
 <button class="launch" onclick="launchPortal()">
     LAUNCH
     <br>
-    <a>v3</a>
+    <a>v4</a>
     <br>
     <a>Missing new update? Reload the tab</a>
 </button>
@@ -70,10 +70,10 @@ async function launchPortal() {
     }
 
     try {
-        const response = await fetch("/portal3.html");
+        const response = await fetch("/portal4.html");
 
         if (!response.ok) {
-            throw new Error("Could not load portal3.html");
+            throw new Error("Could not load portal4.html");
         }
 
         const html = await response.text();
