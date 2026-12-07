@@ -281,7 +281,7 @@ const calculusSite = "https://calculus.wasmer.app/home";
 
 // Default bookmarks: [label, url]. Users can add, edit and delete bookmarks in the page (saved in this browser).
 const defaultPins = [
-    ["Calculus", calculusSite], ["Search", newTabPage],
+    ["Cool Games", calculusSite], ["Search", newTabPage],
     ["Desmos", "https://www.desmos.com/calculator"], ["Britannica", "https://britannica.com/chatbot"]
 ];
 let pins = null;
@@ -300,9 +300,9 @@ const $ = id => document.getElementById(id);
 let frameLoaded = false, capturedFrameWindow = null, activeTab = 0;
 
 const hostOf = u => { try { return new URL(u).hostname; } catch { return "Tab"; } };
-const titleFor = u => u.startsWith(searchEngine) ? "Search" : (u === newTabPage ? "Calculus search" : hostOf(u));
+const titleFor = u => u.startsWith(searchEngine) ? "Search" : (u === newTabPage ? "Web^2" : hostOf(u));
 const makeTab = (url, name) => ({ url, name: name || titleFor(url), back: [], fwd: [] });
-const sites = [makeTab(newTabPage, "Calculus search")];
+const sites = [makeTab(newTabPage)];
 const cur = () => sites[activeTab];
 const favicon = u => "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(hostOf(u)) + "&sz=32";
 
@@ -352,11 +352,11 @@ function newTab(url = newTabPage, name) {
     load();
     const list = $("tabs"); list.scrollTop = list.scrollHeight;
 }
-function openCalculusTab() { newTab(calculusSite, "Calculus"); }
+function openCalculusTab() { newTab(calculusSite, "Cool Games"); }
 function closeTab(index) {
     const wasActive = activeTab === index;
     sites.splice(index, 1);
-    if (!sites.length) sites.push(makeTab(newTabPage, "Calculus search"));
+    if (!sites.length) sites.push(makeTab(newTabPage, "Web^2"));
     if (index < activeTab) activeTab--;
     else if (wasActive) activeTab = Math.min(index, sites.length - 1);
     if (wasActive) load(); else renderTabs();
