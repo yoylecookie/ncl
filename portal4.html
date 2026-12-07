@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Redaction+50:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<title>Novice Calculus Lessons</title>
+<style>
+/* Theme: --h is the UI hue, --rot rotates the (green) background gif. Default = your original purple. */
+:root { --h: 270; --rot: 140deg; }
+
+/* ===== ORIGINAL PAGE STYLING ===== */
+body::before {
+    content: ""; position: fixed; inset: -20px;
+    background-image: url("https://file.garden/auoQ7S0R41ISH5n-/lesson/img/computerbg.gif");
+    background-repeat: no-repeat; background-position: center; background-size: cover;
+    filter: brightness(0.5) hue-rotate(var(--rot)) blur(4px);
+    transition: filter 0.6s;
+    z-index: -1;
+}
+body::after {
+    content: ""; position: fixed; inset: 0;
+    background: hsl(var(--h) 100% 35% / 0.15);
+    pointer-events: none; z-index: -1;
+}
+body {
+    font-family: "Redaction 50"; text-align: center; color: white;
+    min-height: 100vh; margin: 0; padding: 30px; position: relative; isolation: isolate;
+}
+button {
+    background-color: hsl(var(--h) 40% 29% / 0.4);
+    font-family: "Redaction 50"; margin-top: 20px; border-radius: 10px; padding: 10px;
+    border: solid #e3caf9 0px; transition-duration: 0.4s; position: relative;
+    overflow: hidden; color: white; cursor: pointer;
+}
+button:hover { color: white; background-color: hsl(var(--h) 33% 48% / 0.55); }
+
+/* ===== BROWSER WINDOW ===== */
+#main-ui {
+    display: flex; height: 640px; max-width: 1240px; margin: 20px auto 0;
+    background: hsl(var(--h) 30% 13% / 0.8);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 70px hsl(var(--h) 70% 50% / 0.3);
+    backdrop-filter: blur(14px); text-align: left;
+}
+#main-ui button { margin: 0; font-family: "Redaction 50"; }
+
+/* Sidebar */
+#sidebar {
+    flex: 0 0 262px; display: flex; flex-direction: column; gap: 10px;
+    padding: 12px; box-sizing: border-box; position: relative;
+    background: linear-gradient(180deg, hsl(var(--h) 32% 42% / 0.7), hsl(var(--h) 30% 26% / 0.85));
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+#main-ui .ic {
+    background: transparent; border: none; color: #fff; opacity: 0.8;
+    width: 32px; height: 32px; padding: 0; border-radius: 8px; font-size: 18px;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+#main-ui .ic:hover { opacity: 1; background: rgba(255,255,255,0.15); }
+#main-ui .ic img { width: 18px; height: 18px; filter: invert(1); }
+.nav { display: flex; gap: 2px; padding-left: 2px; }
+
+#urlbar { margin: 0; }
+#urlinput {
+    width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid transparent; background: rgba(255,255,255,0.14); color: #fff;
+    font-family: "Redaction 50"; font-size: 15px; outline: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+#urlinput:focus { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.45); }
+#urlinput::placeholder { color: rgba(255,255,255,0.6); }
+
+#pins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#main-ui .pin {
+    aspect-ratio: 1.15; padding: 0; border: none; border-radius: 12px;
+    background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center;
+}
+#main-ui .pin:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); }
+.pin img { width: 22px; height: 22px; border-radius: 5px; }
+
+.sect { margin: 8px 4px 0; font-size: 15px; font-weight: 700; opacity: 0.85; }
+.rule { display: flex; align-items: center; gap: 8px; margin: 0 4px; font-size: 12px; }
+.rule i { flex: 1; height: 1px; background: rgba(255,255,255,0.22); }
+#main-ui .clear { background: none; border: none; padding: 2px 4px; color: rgba(255,255,255,0.75); font-size: 12px; }
+#main-ui .clear:hover { color: #fff; background: none; }
+
+#main-ui .newtab, #main-ui .tab {
+    display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box;
+    padding: 10px 12px; border: none; border-radius: 12px; background: transparent;
+    color: rgba(255,255,255,0.9); font-size: 15px; text-align: left;
+}
+#main-ui .newtab:hover, #main-ui .tab:hover { background: rgba(255,255,255,0.14); }
+#main-ui .tab.active { background: rgba(255,255,255,0.26); color: #fff; }
+#tabs { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; scrollbar-width: thin; }
+.tab img { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; }
+.tab span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#main-ui .tab .x { width: 18px; height: 18px; padding: 0; opacity: 0; border-radius: 50%; background: transparent; border: none; font-size: 15px; line-height: 1; }
+#main-ui .tab:hover .x { opacity: 0.7; }
+#main-ui .tab .x:hover { opacity: 1; background: rgba(255,255,255,0.2); }
+
+.bottom { display: flex; align-items: center; gap: 2px; padding-top: 4px; }
+.bottom .grow { flex: 1; }
+#terminal-toggle.active, #edit-btn.active { background: rgba(255,255,255,0.25); opacity: 1; }
+
+#theme-pop {
+    display: none; position: absolute; left: 12px; bottom: 56px; z-index: 5;
+    padding: 12px; border-radius: 14px; gap: 8px; flex-wrap: wrap; width: 150px;
+    background: hsl(var(--h) 30% 16% / 0.96); border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+#theme-pop.open { display: flex; }
+#theme-pop .lbl { width: 100%; font-size: 12px; opacity: 0.7; }
+#main-ui .sw { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 2px solid transparent; }
+#main-ui .sw:hover { transform: scale(1.12); }
+#main-ui .sw.on { border-color: #fff; }
+
+/* Bookmarks */
+#pins { max-height: 150px; overflow-y: auto; scrollbar-width: none; }
+#main-ui .pin { overflow: visible; }
+#main-ui .pin.add { border: 1px dashed rgba(255,255,255,0.4); background: transparent; font-size: 22px; color: rgba(255,255,255,0.8); }
+#main-ui .pin.add:hover { background: rgba(255,255,255,0.15); }
+#pins.editing .pin:not(.add) { outline: 1px dashed rgba(255,255,255,0.55); outline-offset: -1px; }
+.pin-x {
+    position: absolute; top: -5px; right: -5px; width: 18px; height: 18px; border-radius: 50%;
+    background: #d6335f; color: #fff; font-size: 13px; line-height: 18px; text-align: center; z-index: 2;
+}
+#bm-pop {
+    display: none; position: absolute; left: 12px; right: 12px; top: 100px; z-index: 6;
+    padding: 14px; border-radius: 14px; box-sizing: border-box;
+    background: hsl(var(--h) 30% 16% / 0.97); border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+#bm-pop.open { display: block; }
+#bm-pop .lbl { font-size: 13px; opacity: 0.8; margin-bottom: 10px; }
+#bm-pop .field {
+    display: block; width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 9px 12px;
+    border-radius: 10px; border: 1px solid transparent; background: rgba(255,255,255,0.12);
+    color: #fff; font-family: "Redaction 50"; font-size: 14px; outline: none;
+}
+#bm-pop .field:focus { border-color: rgba(255,255,255,0.45); background: rgba(255,255,255,0.18); }
+#bm-err { min-height: 16px; font-size: 12px; color: #ff9bb3; margin-bottom: 4px; }
+.bm-row { display: flex; gap: 6px; }
+#main-ui .bm-row button { flex: 1; padding: 8px 6px; border-radius: 8px; background: rgba(255,255,255,0.12); font-size: 13px; }
+#main-ui .bm-row button:hover { background: rgba(255,255,255,0.22); }
+#main-ui .bm-row .primary { background: hsl(var(--h) 55% 48%); }
+#main-ui .linkbtn { background: none; border: none; margin-top: 10px; padding: 0; font-size: 11px; color: rgba(255,255,255,0.55); text-decoration: underline; }
+#main-ui .linkbtn:hover { background: none; color: #fff; }
+
+/* Page area */
+#stage { flex: 1 1 auto; min-width: 0; padding: 8px 8px 8px 0; display: flex; }
+#stage iframe {
+    width: 100%; height: 100%; border: none; border-radius: 12px;
+    background: white; box-shadow: 0 2px 20px rgba(0,0,0,0.35);
+}
+
+/* Developer tools */
+#devtools-panel {
+    display: none; flex: 0 0 340px; max-width: 40%; flex-direction: column;
+    background: #17121f; border-left: 1px solid rgba(255,255,255,0.14);
+    font-family: monospace; color: #eee7f5; overflow: hidden;
+}
+#devtools-panel.open { display: flex; }
+#devtools-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; background: hsl(var(--h) 28% 20%); font-size: 13px; }
+.devtools-actions { display: flex; gap: 5px; }
+#main-ui .devtools-actions button { padding: 4px 10px; font-family: monospace; font-size: 11px; border-radius: 6px; background: rgba(255,255,255,0.1); }
+#devtools-content { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: thin; }
+#stats-panel { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.12); max-height: 45%; overflow-y: auto; }
+#stats-panel h3, #console-panel h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.06em; color: #cbb8df; }
+.stat-row { margin-bottom: 8px; overflow-wrap: anywhere; }
+.stat-label { display: block; font-size: 11px; color: #a58bc1; }
+.stat-value { font-size: 12px; }
+#console-panel { flex: 1 0 220px; display: flex; flex-direction: column; padding: 12px; min-width: 0; }
+#console-output { flex: 1; min-height: 90px; overflow-y: auto; font-size: 12px; line-height: 1.5; scrollbar-width: thin; }
+.console-line { padding: 5px 6px; border-bottom: 1px solid rgba(255,255,255,0.06); white-space: pre-wrap; overflow-wrap: anywhere; }
+.console-line.input { color: #cbb8df; } .console-line.output { color: #b8e5c0; }
+.console-line.error { color: #ff8c8c; } .console-line.info { color: #a9c8ff; } .console-line.warning { color: #ffd58c; }
+#console-input-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.12); }
+#console-input { flex: 1; min-width: 0; padding: 9px; border-radius: 6px; border: 1px solid #604a76; background: #261e30; color: #eee7f5; font-family: monospace; font-size: 12px; outline: none; }
+#console-input:focus { border-color: #b99bdf; }
+#devtools-footer { padding: 8px 12px; font-size: 10px; color: #a58bc1; background: hsl(var(--h) 28% 20%); }
+
+@media (max-width: 850px) {
+    #main-ui { flex-direction: column; height: auto; }
+    #sidebar { flex-basis: auto; }
+    #tabs { max-height: 160px; flex: none; }
+    #stage { height: 460px; padding: 8px; }
+    #devtools-panel { max-width: none; flex-basis: auto; height: 420px; border-left: none; border-top: 1px solid rgba(255,255,255,0.14); }
+}
+</style>
+</head>
+<body>
+
+<h1>CALCULUS PORTAL</h1>
+<h3>by: Novice Calculus lessons</h3>
+<p>Welcome to Calculus portal:</p>
+
+<button onclick="openCalculusTab()">Open Calculus</button>
+<a href="https://calculus.wasmer.app/info1" target="_blank"><button>Messaging</button></a>
+<br>
+
+<div id="main-ui">
+    <aside id="sidebar">
+        <div class="nav">
+            <button class="ic" onclick="goBack()" title="Back">←</button>
+            <button class="ic" onclick="goForward()" title="Forward">→</button>
+            <button class="ic" onclick="reloadPage()" title="Reload">↻</button>
+            <button class="ic" id="edit-btn" onclick="toggleEdit()" title="Edit bookmarks" style="margin-left:auto">✎</button>
+        </div>
+
+        <form id="urlbar"><input id="urlinput" type="text" placeholder="Enter a website or search..." autocomplete="off" spellcheck="false"></form>
+
+        <div id="pins"></div>
+
+        <div class="sect">Space</div>
+        <div class="rule"><i></i><button class="clear" onclick="clearTabs()">↓ Clear</button></div>
+        <button class="newtab" onclick="newTab()"><span style="font-size:20px">+</span> New Tab</button>
+        <div id="tabs"></div>
+
+        <div class="bottom">
+            <button class="ic" id="terminal-toggle" onclick="toggleTerminal()" title="Developer tools"><img src="https://www.svgrepo.com/show/498889/terminal.svg" alt="Dev tools"></button>
+            <button class="ic" id="theme-btn" onclick="toggleThemePop(event)" title="Theme color">◐</button>
+            <span class="grow"></span>
+            <button class="ic" onclick="fullscreenit()" title="Fullscreen">⛶</button>
+        </div>
+
+        <div id="theme-pop" onclick="event.stopPropagation()"><div class="lbl">Theme color</div></div>
+
+        <div id="bm-pop" onclick="event.stopPropagation()">
+            <form id="bm-form" autocomplete="off">
+                <div class="lbl" id="bm-title">Add bookmark</div>
+                <input id="bm-name" class="field" type="text" placeholder="Name">
+                <input id="bm-url" class="field" type="text" placeholder="https://example.com" spellcheck="false">
+                <div id="bm-err"></div>
+                <div class="bm-row">
+                    <button type="submit" class="primary">Save</button>
+                    <button type="button" id="bm-del" onclick="deleteBm()">Delete</button>
+                    <button type="button" onclick="closeBm()">Cancel</button>
+                </div>
+                <button type="button" class="linkbtn" onclick="resetPins()">Reset to defaults</button>
+            </form>
+        </div>
+    </aside>
+
+    <section id="stage">
+        <iframe src="https://calculus.wasmer.app/search" allow="fullscreen" id="mainframe"></iframe>
+    </section>
+
+    <div id="devtools-panel">
+        <div id="devtools-header">
+            <strong>⌘ DEVELOPER TOOLS</strong>
+            <div class="devtools-actions">
+                <button onclick="refreshStats()">Refresh</button>
+                <button onclick="clearConsole()">Clear</button>
+                <button onclick="toggleTerminal()">Close ×</button>
+            </div>
+        </div>
+        <div id="devtools-content">
+            <div id="stats-panel"><h3>PAGE INFORMATION</h3><div id="stats-list">Loading statistics...</div></div>
+            <div id="console-panel">
+                <h3>JAVASCRIPT CONSOLE</h3>
+                <div id="console-output">
+                    <div class="console-line info">Developer console initialized.</div>
+                    <div class="console-line info">Type JavaScript below and press Enter.</div>
+                </div>
+                <div id="console-input-row">
+                    <span style="color:#b99bdf;font-weight:bold">&gt;</span>
+                    <input id="console-input" type="text" placeholder="Enter JavaScript..." autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+        </div>
+        <div id="devtools-footer">JavaScript execution depends on iframe permissions and same-origin access.</div>
+    </div>
+</div>
+
+<script>
+// ---------- Settings ----------
+const newTabPage = "https://calculus.wasmer.app/search";
+const searchEngine = "https://www.google.com/search?igu=1";
+const calculusSite = "https://calculus.wasmer.app/home";
+
+// Default bookmarks: [label, url]. Users can add, edit and delete bookmarks in the page (saved in this browser).
+const defaultPins = [
+    ["Calculus", calculusSite], ["Search", newTabPage],
+    ["Desmos", "https://www.desmos.com/calculator"], ["Britannica", "https://britannica.com/chatbot"]
+];
+let pins = null;
+try { pins = JSON.parse(localStorage.getItem("portal-pins")); } catch {}
+if (!Array.isArray(pins)) pins = defaultPins.map(p => p.slice());
+const savePins = () => { try { localStorage.setItem("portal-pins", JSON.stringify(pins)); } catch {} };
+let editMode = false, editIndex = -1;
+
+// Themes: [name, UI hue, background hue-rotate in degrees]. The background gif is green, so Green = 0.
+const themes = [["Purple", 270, 140], ["Blue", 215, 85], ["Teal", 175, 45], ["Green", 130, 0], ["Orange", 25, 255], ["Pink", 320, 190]];
+
+// ---------- State ----------
+const iframe = document.getElementById("mainframe");
+const urlInput = document.getElementById("urlinput");
+const $ = id => document.getElementById(id);
+let frameLoaded = false, capturedFrameWindow = null, activeTab = 0;
+
+const hostOf = u => { try { return new URL(u).hostname; } catch { return "Tab"; } };
+const titleFor = u => u.startsWith(searchEngine) ? "Search" : (u === newTabPage ? "Calculus search" : hostOf(u));
+const makeTab = (url, name) => ({ url, name: name || titleFor(url), back: [], fwd: [] });
+const sites = [makeTab(newTabPage, "Calculus search")];
+const cur = () => sites[activeTab];
+const favicon = u => "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(hostOf(u)) + "&sz=32";
+
+// ---------- Navigation ----------
+function load() {
+    frameLoaded = false;
+    iframe.src = cur().url;
+    urlInput.value = cur().url;
+    renderTabs();
+    refreshStats();
+}
+function go(url, push = true) {
+    const t = cur();
+    if (push) { t.back.push(t.url); t.fwd = []; }
+    t.url = url; t.name = titleFor(url);
+    load();
+}
+function goBack() {
+    const t = cur();
+    if (!t.back.length) return reloadPage();
+    t.fwd.push(t.url); t.url = t.back.pop(); t.name = titleFor(t.url); load();
+}
+function goForward() {
+    const t = cur();
+    if (!t.fwd.length) return;
+    t.back.push(t.url); t.url = t.fwd.pop(); t.name = titleFor(t.url); load();
+}
+function reloadPage() { load(); }
+function fullscreenit() { iframe.requestFullscreen(); }
+
+function navigate(event) {
+    event.preventDefault();
+    const address = urlInput.value.trim();
+    if (!address) return;
+    let destination = null;
+    try {
+        const parsed = new URL(/^https?:\/\//i.test(address) ? address : "https://" + address);
+        if (/^https?:$/.test(parsed.protocol) && parsed.hostname.includes(".")) destination = parsed.href;
+    } catch {}
+    go(destination || searchEngine + "&q=" + encodeURIComponent(address));
+}
+
+// ---------- Tabs ----------
+function newTab(url = newTabPage, name) {
+    sites.push(makeTab(url, name));
+    activeTab = sites.length - 1;
+    load();
+    const list = $("tabs"); list.scrollTop = list.scrollHeight;
+}
+function openCalculusTab() { newTab(calculusSite, "Calculus"); }
+function closeTab(index) {
+    const wasActive = activeTab === index;
+    sites.splice(index, 1);
+    if (!sites.length) sites.push(makeTab(newTabPage, "Calculus search"));
+    if (index < activeTab) activeTab--;
+    else if (wasActive) activeTab = Math.min(index, sites.length - 1);
+    if (wasActive) load(); else renderTabs();
+}
+function clearTabs() {
+    const keep = cur(); sites.length = 0; sites.push(keep); activeTab = 0; renderTabs();
+}
+function renderTabs() {
+    const list = $("tabs");
+    list.innerHTML = "";
+    sites.forEach((site, i) => {
+        const tab = document.createElement("button");
+        tab.className = "tab" + (i === activeTab ? " active" : "");
+        const icon = document.createElement("img");
+        icon.src = favicon(site.url); icon.alt = "";
+        icon.onerror = function () { this.style.visibility = "hidden"; };
+        const label = document.createElement("span");
+        label.textContent = site.name;
+        const x = document.createElement("button");
+        x.className = "x"; x.type = "button"; x.textContent = "×";
+        x.onclick = e => { e.stopPropagation(); closeTab(i); };
+        tab.onclick = () => { activeTab = i; load(); };
+        tab.append(icon, label, x);
+        list.appendChild(tab);
+    });
+}
+function renderPins() {
+    const box = $("pins");
+    box.innerHTML = "";
+    box.classList.toggle("editing", editMode);
+    pins.forEach(([label, url], i) => {
+        const b = document.createElement("button");
+        b.className = "pin"; b.title = label; b.type = "button";
+        const img = document.createElement("img");
+        img.src = favicon(url); img.alt = label;
+        b.appendChild(img);
+        if (editMode) {
+            const x = document.createElement("span");
+            x.className = "pin-x"; x.textContent = "×"; x.title = "Remove";
+            x.onclick = e => { e.stopPropagation(); pins.splice(i, 1); savePins(); renderPins(); };
+            b.appendChild(x);
+        }
+        b.onclick = () => editMode ? openBm(i) : go(url);
+        b.oncontextmenu = e => { e.preventDefault(); openBm(i); };
+        box.appendChild(b);
+    });
+    const add = document.createElement("button");
+    add.className = "pin add"; add.type = "button"; add.title = "Add bookmark"; add.textContent = "+";
+    add.onclick = () => openBm(-1);
+    box.appendChild(add);
+}
+function toggleEdit() {
+    editMode = !editMode;
+    $("edit-btn").classList.toggle("active", editMode);
+    renderPins();
+}
+function openBm(i) {
+    editIndex = i;
+    const t = cur();
+    $("bm-title").textContent = i >= 0 ? "Edit bookmark" : "Add bookmark";
+    $("bm-name").value = i >= 0 ? pins[i][0] : t.name;
+    $("bm-url").value = i >= 0 ? pins[i][1] : t.url;
+    $("bm-del").style.display = i >= 0 ? "" : "none";
+    $("bm-err").textContent = "";
+    $("bm-pop").classList.add("open");
+    $("bm-name").focus(); $("bm-name").select();
+}
+function closeBm() { $("bm-pop").classList.remove("open"); }
+function saveBm(e) {
+    e.preventDefault();
+    let url = $("bm-url").value.trim();
+    if (!url) { $("bm-err").textContent = "Enter a URL."; return; }
+    if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+    try { if (!new URL(url).hostname.includes(".")) throw 0; } catch { $("bm-err").textContent = "That doesn't look like a valid URL."; return; }
+    const name = $("bm-name").value.trim() || hostOf(url);
+    if (editIndex >= 0) pins[editIndex] = [name, url]; else pins.push([name, url]);
+    savePins(); renderPins(); closeBm();
+}
+function deleteBm() {
+    if (editIndex >= 0) { pins.splice(editIndex, 1); savePins(); renderPins(); }
+    closeBm();
+}
+function resetPins() {
+    if (!confirm("Reset bookmarks to the defaults?")) return;
+    pins = defaultPins.map(p => p.slice()); savePins(); renderPins(); closeBm();
+}
+
+// ---------- Theme ----------
+function applyTheme(i) {
+    const [, h, rot] = themes[i];
+    document.documentElement.style.setProperty("--h", h);
+    document.documentElement.style.setProperty("--rot", rot + "deg");
+    document.querySelectorAll(".sw").forEach((s, n) => s.classList.toggle("on", n === i));
+    try { localStorage.setItem("portal-theme", i); } catch {}
+}
+function buildThemePop() {
+    themes.forEach(([name, h], i) => {
+        const s = document.createElement("button");
+        s.className = "sw"; s.type = "button"; s.title = name;
+        s.style.background = "hsl(" + h + " 60% 52%)";
+        s.onclick = () => applyTheme(i);
+        $("theme-pop").appendChild(s);
+    });
+    let saved = 0;
+    try { saved = parseInt(localStorage.getItem("portal-theme")) || 0; } catch {}
+    applyTheme(saved);
+}
+function toggleThemePop(e) { e.stopPropagation(); $("theme-pop").classList.toggle("open"); }
+document.addEventListener("click", () => $("theme-pop").classList.remove("open"));
+
+// ---------- Developer tools ----------
+function addConsoleOutput(message, type = "output") {
+    const out = $("console-output");
+    const line = document.createElement("div");
+    line.className = "console-line " + type;
+    line.textContent = message;
+    out.appendChild(line);
+    out.scrollTop = out.scrollHeight;
+}
+function formatValue(v) {
+    if (v === undefined) return "undefined";
+    if (v === null) return "null";
+    if (typeof v === "string") return v;
+    if (typeof v === "function") return v.toString();
+    if (v instanceof Error) return v.stack || v.message;
+    if (typeof v === "object") { try { return JSON.stringify(v, null, 2); } catch { return String(v); } }
+    return String(v);
+}
+function clearConsole() { $("console-output").innerHTML = ""; }
+
+function executeCommand() {
+    const input = $("console-input");
+    const command = input.value.trim();
+    if (!command) return;
+    addConsoleOutput("> " + command, "input");
+    input.value = "";
+    try {
+        const w = iframe.contentWindow;
+        if (!w) throw new Error("The iframe is not available.");
+        const result = w.eval(command);
+        if (result !== undefined) addConsoleOutput(formatValue(result), "output");
+    } catch (error) {
+        if (error.name === "SecurityError" || error.name === "DOMException") {
+            addConsoleOutput("ACCESS DENIED: This website is cross-origin. The browser's security policy prevents JavaScript access to this page.", "error");
+        } else {
+            addConsoleOutput(error.name + ": " + error.message, "error");
+        }
+    }
+}
+
+function attachConsoleCapture() {
+    try {
+        const w = iframe.contentWindow;
+        void w.document.title;
+        if (capturedFrameWindow === w) return;
+        capturedFrameWindow = w;
+        ["log", "info", "warn", "error", "debug"].forEach(method => {
+            const original = w.console[method];
+            w.console[method] = function (...args) {
+                original.apply(w.console, args);
+                const msg = args.map(a => { try { return formatValue(a); } catch { return String(a); } }).join(" ");
+                const type = method === "error" ? "error" : method === "warn" ? "warning" : method === "info" ? "info" : "output";
+                addConsoleOutput("[" + method.toUpperCase() + "] " + msg, type);
+            };
+        });
+    } catch { capturedFrameWindow = null; }
+}
+
+function toggleTerminal() {
+    const panel = $("devtools-panel");
+    panel.classList.toggle("open");
+    $("terminal-toggle").classList.toggle("active", panel.classList.contains("open"));
+    if (panel.classList.contains("open")) { refreshStats(); $("console-input").focus(); }
+}
+
+function refreshStats() {
+    const stats = $("stats-list");
+    let parsed;
+    try { parsed = new URL(cur().url); } catch { stats.textContent = "Invalid URL."; return; }
+    let url = cur().url, title = "Unavailable", state = "Unknown", origin = parsed.origin, access = "Restricted";
+    try {
+        const w = iframe.contentWindow;
+        url = w.location.href; origin = w.location.origin;
+        title = w.document.title || "(No title)"; state = w.document.readyState; access = "Accessible";
+    } catch { access = "Cross-origin restricted"; }
+    const rows = [
+        ["Page title", title], ["Origin", origin], ["URL", url], ["Protocol", parsed.protocol],
+        ["Hostname", parsed.hostname], ["Port", parsed.port || "Default"], ["Pathname", parsed.pathname],
+        ["Query", parsed.search || "None"], ["Hash", parsed.hash || "None"],
+        ["Status", frameLoaded ? "Loaded" : "Loading / Not loaded"], ["Document state", state],
+        ["Frame access", access], ["Frame size", iframe.clientWidth + " × " + iframe.clientHeight + "px"],
+        ["Viewport", window.innerWidth + " × " + window.innerHeight]
+    ];
+    stats.innerHTML = "";
+    rows.forEach(([label, value]) => {
+        const row = document.createElement("div"); row.className = "stat-row";
+        const l = document.createElement("span"); l.className = "stat-label"; l.textContent = label;
+        const v = document.createElement("span"); v.className = "stat-value"; v.textContent = value;
+        row.append(l, v); stats.appendChild(row);
+    });
+}
+
+// ---------- Init ----------
+iframe.addEventListener("load", () => {
+    frameLoaded = true;
+    attachConsoleCapture();
+    if ($("devtools-panel").classList.contains("open")) refreshStats();
+});
+$("urlbar").addEventListener("submit", navigate);
+$("bm-form").addEventListener("submit", saveBm);
+$("bm-pop").addEventListener("keydown", e => { if (e.key === "Escape") closeBm(); });
+$("console-input").addEventListener("keydown", e => { if (e.key === "Enter") executeCommand(); });
+renderPins();
+buildThemePop();
+urlInput.value = cur().url;
+renderTabs();
+</script>
+</body>
+</html>
