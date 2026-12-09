@@ -13,19 +13,45 @@ body {
     
 }
 
+.ui-main {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 130px);
+    grid-auto-rows: 130px;
+    grid-auto-flow: dense;   /* small tiles fill the gaps around big ones */
+    gap: 10px;
+    justify-content: center;
+    max-width: 900px;
+    margin: 20px auto 0;
+}
+
 button {
-    margin-top:20px;
-    border-radius:10px;
-    padding:10px;
-    width:100%;
-    border:none;
-    transition-duration:0.4s;
-    position:relative;
-    overflow:hidden;
+    margin: 0;               /* the grid gap handles spacing now */
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    padding: 10px;
+    border: none;
+    transition-duration: 0.4s;
+    position: relative;
+    overflow: hidden;
 }
 
 button > img {
-    border-radius:10px;
+    width: 60px;
+    height: 60px;
+    object-fit: contain;     /* keeps the width= and height= icons uniform */
+    border-radius: 10px;
+}
+
+.big {
+    grid-column: span 2;
+    grid-row: span 2;
+    font-size: 1.5rem;
+}
+
+.big > img {
+    width: 120px;
+    height: 120px;
 }
 
 button:hover {
@@ -76,13 +102,13 @@ button:hover {
 <p>cool games to play!</p>
 
 <br>
-
+<div class="ui-main">
 <button onclick="window.location.href = '/lesson/1'">
     <img src="https://file.garden/auoQ7S0R41ISH5n-/lesson/img/car.png" width="60px">
     <br>Car Physics
 </button>
 
-<button onclick="window.location.href = '/polytrack-main/'">
+<button onclick="window.location.href = '/polytrack-main/'" class="big">
     <img src="https://file.garden/auoQ7S0R41ISH5n-/lesson/img/carbetter" width="60px">
     <br>Polytrack
 </button>
@@ -140,7 +166,7 @@ button:hover {
     <img src="https://file.garden/auoQ7S0R41ISH5n-/lesson/img/short.png" height="60px">
     <br>YT shorts
 </button>
-<button onclick="window.location.href = '/lesson/15'">
+<button onclick="window.location.href = '/lesson/15'" class="big">
     <img src="https://file.garden/auoQ7S0R41ISH5n-/lesson/img/block.jpg" height="60px">
     <br>Minecraft
 </button>
@@ -156,7 +182,7 @@ button:hover {
     <img src="https://file.garden/auoQ7S0R41ISH5n-/lesson/img/delta.jpg" height="60px">
     <br>Deltarune
 </button>
-<button onclick="window.location.href = '/lesson/19'">
+<button onclick="window.location.href = '/lesson/19'" class="big">
     <img src="https://file.garden/auoQ7S0R41ISH5n-/lesson/img/drive" height="60px">
     <br>Drive mad
 </button>
@@ -172,7 +198,7 @@ button:hover {
     <img src="https://file.garden/auoQ7S0R41ISH5n-/lesson/img/smash" height="60px">
     <br>Solar Smash
 </button>
-
+</div>
 <footer style="margin-bottom:300px;"></footer>
 </body>
 </html>
