@@ -55,9 +55,9 @@ body {
 <button class="launch" onclick="launchPortal()">
     LAUNCH
     <br>
-    <a>v26.6</a>
+    <a>v26.6.1</a>
     <br>
-    <a>Missing a new update? Reload the tab</a>
+    <a>Missing new update? Reload the tab</a>
 </button>
 
 <script>
@@ -70,10 +70,10 @@ async function launchPortal() {
     }
 
     try {
-        const response = await fetch("/portal26.6.html");
+        const response = await fetch("/portal26.6.1.html");
 
         if (!response.ok) {
-            throw new Error("Could not load portal26.6.html");
+            throw new Error("Could not load portal26.6.1.html");
         }
 
         const html = await response.text();
